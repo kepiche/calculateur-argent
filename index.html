@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculateur de Budget 💶</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #acb6e5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 16px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Calculateur de Budget</h1>
+    <input type="number" id="wallet" placeholder="💵 Montant dans le portefeuille" />
+    <input type="number" id="price" placeholder="💻 Prix de l'article" />
+    <button onclick="calculer()">🧮 Calculer</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function calculer() {
+      const wallet = parseFloat(document.getElementById("wallet").value);
+      const price = parseFloat(document.getElementById("price").value);
+      const result = document.getElementById("result");
+
+      if (isNaN(wallet) || isNaN(price)) {
+        result.style.color = "red";
+        result.innerHTML = "⚠️ Veuillez entrer des nombres valides.";
+        return;
+      }
+
+      if (price <= wallet) {
+        const restant = wallet - price;
+        result.style.color = "green";
+        result.innerHTML = `✅ Aucun problème : le calcul est correct.<br>
+          Vous avez dépensé <b>${price} €</b>.<br>
+          Il vous reste <b>${restant} €</b>.`;
+      } else {
+        result.style.color = "red";
+        result.innerHTML = `❌ Le prix (${price} €) est supérieur à votre argent (${wallet} €).`;
+      }
+    }
+  </script>
+</body>
+</html>
